@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Eye, Plus } from 'lucide-react';
-import { Badge, Button, Card, CardHeader, DataTable, PageHeader, type Column } from '../components/ui';
+import { Badge, Card, CardHeader, DataTable, PageHeader, type Column } from '../components/ui';
 import { api } from '../lib/api';
 import { formatDate, localized } from '../lib/format';
 import type { Invoice } from '../lib/types';

@@ -9,7 +9,7 @@ import {
 } from 'react';
 import { api } from '../lib/api';
 import { formatMoney } from '../lib/format';
-import { mock } from '../lib/mock';
+import * as mock from '../lib/mock';
 import type { CurrencyCode, Locale, StoreSettings } from '../lib/types';
 import { ar, en, type TranslationKey } from '../i18n/translations';
 

@@ -144,6 +144,7 @@ export const en = {
   'stock.avgCost': 'Weighted-average cost is recalculated on every purchase.',
 
   'sales.subtitle': 'Cash invoices with one-step stock deduction.',
+  'sales.recent': 'Recent invoices',
   'sales.new': 'New invoice',
   'sales.invoiceNo': 'Invoice no.',
   'sales.customer': 'Customer',
@@ -374,6 +375,7 @@ export const ar: Record<TranslationKey, string> = {
   'stock.avgCost': 'يُعاد حساب متوسط التكلفة المرجّح مع كل عملية شراء.',
 
   'sales.subtitle': 'فواتير نقدية مع خصم المخزون في خطوة واحدة.',
+  'sales.recent': 'أحدث الفواتير',
   'sales.new': 'فاتورة جديدة',
   'sales.invoiceNo': 'رقم الفاتورة',
   'sales.customer': 'العميل',

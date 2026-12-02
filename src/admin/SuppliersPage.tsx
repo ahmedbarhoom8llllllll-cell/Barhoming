@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Plus } from 'lucide-react';
-import { Button, Card, CardHeader, DataTable, Field, Input, Modal, PageHeader, type Column } from '../components/ui';
+import { Button, Card, DataTable, Field, Input, Modal, PageHeader, type Column } from '../components/ui';
 import { api } from '../lib/api';
 import type { Supplier } from '../lib/types';
 import { useApp } from '../state/AppContext';
