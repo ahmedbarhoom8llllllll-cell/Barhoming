@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
   Check,
@@ -64,10 +63,6 @@ export function LandingPage() {
               <Globe2 size={16} aria-hidden="true" />
               <span>{locale === 'ar' ? 'EN' : 'عربي'}</span>
             </button>
-            <Link className="admin-link" to="/admin">
-              {t('nav.dashboard')}
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </Link>
           </div>
         </div>
       </header>
