@@ -1,0 +1,19 @@
+name = "barhoming"
+compatibility_date = "2026-12-02"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "barhoming-db"
+database_id = "531a92fe-bc45-490b-aaca-4b417ad66018"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "aec448e40917493cb98c771f6f0b8be5"
+
+# R2 is not enabled on this Cloudflare account yet. Once enabled, run:
+#   npx wrangler r2 bucket create barhoming-media
+# then uncomment:
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "barhoming-media"
