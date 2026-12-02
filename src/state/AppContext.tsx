@@ -28,6 +28,7 @@ interface AppContextValue {
   updateSettings: (next: StoreSettings) => Promise<void>;
   session: string | null;
   signIn: (username: string, password: string) => boolean;
+  setupCredentials: (username: string, password: string) => Promise<void>;
   signOut: () => void;
   money: (value: number, currency?: CurrencyCode) => string;
   notify: (message: string, tone?: Tone) => void;
@@ -45,7 +46,14 @@ const initialSession = (): string | null => localStorage.getItem('barhoming.sess
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
-  const [settings, setSettings] = useState<StoreSettings>(mock.settings);
+  const [settings, setSettings] = useState<StoreSettings>(() => {
+    try {
+      const stored = localStorage.getItem('barhoming.settings');
+      return stored ? { ...mock.settings, ...(JSON.parse(stored) as Partial<StoreSettings>) } : mock.settings;
+    } catch {
+      return mock.settings;
+    }
+  });
   const [session, setSession] = useState<string | null>(initialSession);
   const [toasts, setToasts] = useState<Toast[]>([]);
 
@@ -73,13 +81,22 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const signIn = useCallback((username: string, password: string) => {
     // Demo guard only — real auth is handled by the KV session cookie on /api.
-    if (username.trim() === 'owner' && password === 'owner123') {
-      localStorage.setItem('barhoming.session', 'owner');
-      setSession('owner');
+    if (settings.username && username.trim() === settings.username && password === settings.password) {
+      localStorage.setItem('barhoming.session', settings.username);
+      setSession(settings.username);
       return true;
     }
     return false;
-  }, []);
+  }, [settings]);
+
+  const setupCredentials = useCallback(async (username: string, password: string) => {
+    const clean = username.trim();
+    const next: StoreSettings = { ...settings, username: clean, password };
+    await api.saveSettings(next);
+    setSettings(next);
+    localStorage.setItem('barhoming.session', clean);
+    setSession(clean);
+  }, [settings]);
 
   const signOut = useCallback(() => {
     localStorage.removeItem('barhoming.session');
@@ -115,11 +132,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       updateSettings,
       session,
       signIn,
+      setupCredentials,
       signOut,
       money,
       notify,
     }),
-    [locale, setLocale, t, settings, updateSettings, session, signIn, signOut, money, notify],
+    [locale, setLocale, t, settings, updateSettings, session, signIn, setupCredentials, signOut, money, notify],
   );
 
   return (

@@ -32,7 +32,7 @@ const links: { to: string; label: TranslationKey; icon: typeof LayoutDashboard }
 ];
 
 export function AdminLayout() {
-  const { t, locale, setLocale, session, signOut } = useApp();
+  const { t, locale, setLocale, session, settings, signOut } = useApp();
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
 
@@ -80,7 +80,7 @@ export function AdminLayout() {
           <div className="sidebar-user">
             <span className="user-avatar" aria-hidden="true">O</span>
             <span>
-              <strong>{session ?? 'owner'}</strong>
+              <strong>{session ?? settings.username ?? ''}</strong>
               <small>{t('nav.dashboard')}</small>
             </span>
           </div>

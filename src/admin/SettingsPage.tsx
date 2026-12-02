@@ -22,6 +22,25 @@ export function SettingsPage() {
 
       <form onSubmit={save} className="settings-grid">
         <Card>
+          <CardHeader title={t('settings.credentials')} subtitle={t('settings.credentialsHint')} />
+          <div className="form-grid">
+            <Field label={t('settings.username')}>
+              <Input value={draft.username} onChange={(event) => patch('username', event.target.value)} autoComplete="username" required />
+            </Field>
+            <Field label={t('settings.newPassword')}>
+              <Input
+                type="text"
+                value={draft.password}
+                onChange={(event) => patch('password', event.target.value)}
+                autoComplete="new-password"
+                required
+                minLength={4}
+              />
+            </Field>
+          </div>
+        </Card>
+
+        <Card>
           <CardHeader title={t('settings.identity')} />
           <div className="form-grid">
             <Field label={t('common.nameAr')}>

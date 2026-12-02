@@ -125,6 +125,8 @@ export interface StoreSettings {
   showDualCurrency: boolean;
   sypPerUsd: number;
   lowStockDefault: number;
+  username: string;
+  password: string;
   whatsapp: string;
   phone: string;
   address: LocalizedText;

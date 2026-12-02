@@ -13,7 +13,7 @@ npm run typecheck
 npm run build
 ```
 
-Demo login: `owner` / `owner123`. This is a frontend guard only; `/api` will issue the real KV session cookie and rate-limit attempts.
+The app starts empty — no demo products, invoices, suppliers or movements. On first visit to `/admin/login` you create the owner username and password; both can be changed later in `/admin/settings`. This is a frontend guard only; `/api` will issue the real KV session cookie and rate-limit attempts.
 
 ## What is built
 

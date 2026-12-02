@@ -15,12 +15,23 @@ import type {
  * implementation can be replaced with `fetch('/api/...')` calls to the Hono
  * Pages Functions without touching a single component.
  */
+const SETTINGS_KEY = 'barhoming.settings';
+
 export const api = {
   async getSettings(): Promise<StoreSettings> {
+    const stored = localStorage.getItem(SETTINGS_KEY);
+    if (stored) {
+      try {
+        return { ...mock.settings, ...(JSON.parse(stored) as Partial<StoreSettings>) };
+      } catch {
+        return mock.settings;
+      }
+    }
     return mock.settings;
   },
 
   async saveSettings(next: StoreSettings): Promise<StoreSettings> {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
     Object.assign(mock.settings, next);
     return mock.settings;
   },
