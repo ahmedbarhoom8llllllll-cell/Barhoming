@@ -1,0 +1,148 @@
+/* Primitive → semantic → component tokens. Temporary world: "Glazed Cobalt".
+   Store name, colors and contact are editable later in /admin/settings. */
+
+:root {
+  /* Primitive: ink / paper / cobalt / ochre */
+  --ink-950: #08111c;
+  --ink-900: #0b1622;
+  --ink-800: #12233a;
+  --ink-700: #1d344f;
+  --ink-500: #43607e;
+  --ink-400: #6d839b;
+
+  --paper-50: #fbfaf7;
+  --paper-100: #f3f1eb;
+  --paper-200: #e6e3da;
+  --paper-300: #d3cfc2;
+
+  --cobalt-700: #2345bd;
+  --cobalt-600: #2f5bea;
+  --cobalt-500: #5a80f2;
+  --cobalt-200: #c9d5fb;
+  --cobalt-50: #eef2fe;
+
+  --ochre-600: #9a5f12;
+  --ochre-500: #c8842b;
+  --ochre-100: #f8ecd8;
+
+  --green-700: #146549;
+  --green-600: #1e7a55;
+  --green-100: #e2f2ea;
+  --red-700: #a32c34;
+  --red-600: #c43d3d;
+  --red-100: #fbe9e9;
+
+  --white: #ffffff;
+  --transparent: transparent;
+
+  /* Semantic: surfaces & text */
+  --color-bg: var(--paper-50);
+  --color-surface: var(--white);
+  --color-surface-alt: var(--paper-100);
+  --color-surface-strong: var(--ink-900);
+  --color-sidebar: var(--ink-900);
+  --color-sidebar-hover: var(--ink-800);
+  --color-line: var(--paper-200);
+  --color-line-strong: var(--paper-300);
+  --color-on-sidebar: #e8edf4;
+  --color-on-sidebar-muted: #9fb0c4;
+
+  --color-text: var(--ink-900);
+  --color-text-muted: var(--ink-500);
+  --color-text-subtle: var(--ink-400);
+  --color-on-accent: var(--white);
+  --color-on-strong: var(--white);
+
+  --color-primary: var(--cobalt-600);
+  --color-primary-hover: var(--cobalt-700);
+  --color-primary-soft: var(--cobalt-50);
+  --color-primary-border: var(--cobalt-200);
+
+  --color-warning: var(--ochre-600);
+  --color-warning-soft: var(--ochre-100);
+  --color-success: var(--green-600);
+  --color-success-soft: var(--green-100);
+  --color-danger: var(--red-600);
+  --color-danger-soft: var(--red-100);
+
+  --color-focus-ring: var(--cobalt-500);
+  --color-selection: var(--cobalt-200);
+
+  /* Typography */
+  --font-ui: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.75rem;
+  --text-5xl: 4rem;
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+  --tracking-tight: -0.035em;
+
+  /* Spacing — 4px rhythm */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Radius, depth, motion */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgba(8, 17, 28, 0.06), 0 8px 24px -16px rgba(8, 17, 28, 0.28);
+  --shadow-2: 0 2px 4px rgba(8, 17, 28, 0.06), 0 18px 44px -22px rgba(8, 17, 28, 0.34);
+  --shadow-3: 0 24px 70px -30px rgba(8, 17, 28, 0.5);
+
+  --dur-1: 160ms;
+  --dur-2: 240ms;
+  --dur-3: 420ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Component tokens */
+  --button-min: 44px;
+  --input-height: 44px;
+  --sidebar-width: 248px;
+  --topbar-height: 64px;
+  --content-max: 1280px;
+  --landing-max: 1180px;
+}
+
+:root[lang='ar'] {
+  --font-ui: var(--font-arabic);
+  --font-display: var(--font-arabic);
+}
+
+/* Optional dark theme for the admin shell; landing stays in its own world. */
+[data-theme='dark'] {
+  --color-bg: var(--ink-950);
+  --color-surface: var(--ink-900);
+  --color-surface-alt: var(--ink-800);
+  --color-line: var(--ink-700);
+  --color-line-strong: var(--ink-500);
+  --color-text: #f2f5f9;
+  --color-text-muted: #b3c1d1;
+  --color-text-subtle: #8fa1b6;
+  --color-primary-soft: var(--ink-700);
+  --color-primary-border: var(--ink-500);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -16px rgba(0, 0, 0, 0.7);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.4), 0 18px 44px -22px rgba(0, 0, 0, 0.8);
+}
