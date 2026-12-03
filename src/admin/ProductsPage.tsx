@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { ImagePlus, Pencil, Plus, Trash2 } from 'lucide-react';
 import {
   Badge,
@@ -14,6 +15,7 @@ import {
 } from '../components/ui';
 import { api } from '../lib/api';
 import { formatNumber, localized } from '../lib/format';
+import { readFileAsDataURL } from '../lib/image';
 import type { Category, Product, Variant } from '../lib/types';
 import { useApp } from '../state/AppContext';
 import { useAsync } from '../hooks/useAsync';
@@ -22,6 +24,7 @@ const emptyProduct = (categoryId: string): Product => ({
   id: '',
   categoryId,
   name: { ar: '', en: '' },
+  // keep signature stable; categoryId param still passed
   description: { ar: '', en: '' },
   isFeatured: false,
   isActive: true,
@@ -50,7 +53,7 @@ export function ProductsPage() {
 
   const openNew = () => {
     setPhotos([]);
-    setDraft(emptyProduct(categories?.[0]?.id ?? 'c1'));
+    setDraft(emptyProduct(''));
   };
 
   const openEdit = (product: Product) => {
@@ -58,26 +61,31 @@ export function ProductsPage() {
     setDraft(structuredClone(product));
   };
 
-  const save = (event: FormEvent) => {
+  const save = async (event: FormEvent) => {
     event.preventDefault();
     if (!draft) return;
+    const arName = draft.name.ar.trim() || draft.name.en.trim();
+    const enName = draft.name.en.trim() || draft.name.ar.trim();
     const saved: Product = {
       ...draft,
       id: draft.id || `p-${Date.now()}`,
+      name: { ar: arName, en: enName },
       images: photos.map((key, index) => ({ id: `img-${index}`, r2Key: key, sortOrder: index })),
       variants: draft.variants.map((variant) => ({ ...variant, id: variant.id || `v-${Date.now()}` })),
     };
+    const savedItem = await api.saveProduct(saved);
     setItems((current) => {
       const source = current ?? products ?? [];
-      return source.some((item) => item.id === saved.id)
-        ? source.map((item) => (item.id === saved.id ? saved : item))
-        : [...source, saved];
+      return source.some((item) => item.id === savedItem.id)
+        ? source.map((item) => (item.id === savedItem.id ? savedItem : item))
+        : [...source, savedItem];
     });
     setDraft(null);
     notify(t('common.saved'));
   };
 
-  const remove = (id: string) => {
+  const remove = async (id: string) => {
+    await api.deleteProduct(id);
     setItems((current) => (current ?? products ?? []).filter((item) => item.id !== id));
     notify(t('common.saved'));
   };
@@ -138,7 +146,7 @@ export function ProductsPage() {
           <Button size="sm" variant="ghost" onClick={() => openEdit(row)} aria-label={`${t('common.edit')} ${localized(row.name, locale)}`}>
             <Pencil size={15} aria-hidden="true" />
           </Button>
-          <Button size="sm" variant="ghost" onClick={() => remove(row.id)} aria-label={`${t('common.delete')} ${localized(row.name, locale)}`}>
+          <Button size="sm" variant="ghost" onClick={() => void remove(row.id)} aria-label={`${t('common.delete')} ${localized(row.name, locale)}`}>
             <Trash2 size={15} aria-hidden="true" />
           </Button>
         </span>
@@ -173,32 +181,52 @@ export function ProductsPage() {
         }
       >
         {draft && (
-          <form id="product-form" className="form-grid" onSubmit={save}>
+          <form id="product-form" className="form-grid" onSubmit={(event) => void save(event)}>
             <Field label={t('common.nameAr')}>
-              <Input value={draft.name.ar} onChange={(e) => setDraft({ ...draft, name: { ...draft.name, ar: e.target.value } })} required />
+              <Input value={draft.name.ar} onChange={(e) => setDraft({ ...draft, name: { ...draft.name, ar: e.target.value } })} />
             </Field>
             <Field label={t('common.nameEn')}>
-              <Input value={draft.name.en} onChange={(e) => setDraft({ ...draft, name: { ...draft.name, en: e.target.value } })} required />
+              <Input value={draft.name.en} onChange={(e) => setDraft({ ...draft, name: { ...draft.name, en: e.target.value } })} />
             </Field>
-            <Field label={t('products.category')}>
+            <Field label={t('products.category')} hint={<Link className="text-link" to="/admin/categories">{t('products.manageCategories')}</Link>}>
               <Select value={draft.categoryId} onChange={(e) => setDraft({ ...draft, categoryId: e.target.value })}>
+                <option value="">{t('products.noCategory')}</option>
                 {(categories ?? []).map((category: Category) => (
                   <option key={category.id} value={category.id}>{localized(category.name, locale)}</option>
                 ))}
               </Select>
             </Field>
-            <Field label={t('products.photos')} hint={`${t('products.photosHint')} (${photos.length}/3)`}>
+            <Field
+              label={t('products.photos')}
+              hint={`${t('products.photosHint')} (${photos.length}/3) ${t('products.photoLocalNote')}`}
+              className="field--full"
+            >
               <label className="upload-box">
                 <ImagePlus size={18} aria-hidden="true" />
-                <span>{photos.length ? photos.join(', ') : t('common.add')}</span>
+                <span>{photos.length ? `${photos.length}/3` : t('common.add')}</span>
                 <input
                   type="file"
                   accept="image/*"
                   multiple
                   className="sr-only"
-                  onChange={(event) => setPhotos(Array.from(event.target.files ?? []).slice(0, 3).map((file) => file.name))}
+                  onChange={(event) => {
+                    const files = Array.from(event.target.files ?? []).slice(0, 3);
+                    void Promise.all(files.map((file) => readFileAsDataURL(file))).then((urls) =>
+                      setPhotos(urls.slice(0, 3)),
+                    );
+                  }}
                 />
               </label>
+              {photos.length > 0 && (
+                <div className="photo-previews">
+                  {photos.map((src, index) => (
+                    <div className="photo-preview" key={index}>
+                      <img src={src} alt="" />
+                      <button type="button" className="photo-remove" aria-label={t('common.delete')} onClick={() => setPhotos(photos.filter((_, i) => i !== index))}>×</button>
+                    </div>
+                  ))}
+                </div>
+              )}
             </Field>
             <label className="checkbox-row checkbox-row--full">
               <input

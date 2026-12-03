@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AdminLayout } from './admin/AdminLayout';
 import { AuditPage } from './admin/AuditPage';
+import { CategoriesPage } from './admin/CategoriesPage';
 import { DashboardPage } from './admin/DashboardPage';
 import { InvoicePrintPage } from './admin/InvoicePrintPage';
 import { NewInvoicePage } from './admin/NewInvoicePage';
@@ -34,6 +35,7 @@ export default function App() {
           >
             <Route index element={<DashboardPage />} />
             <Route path="products" element={<ProductsPage />} />
+            <Route path="categories" element={<CategoriesPage />} />
             <Route path="stock" element={<StockPage />} />
             <Route path="sales" element={<SalesPage />} />
             <Route path="sales/new" element={<NewInvoicePage />} />

@@ -12,6 +12,7 @@ import {
   RotateCcw,
   Settings,
   ShoppingBag,
+  Tags,
   Truck,
   X,
 } from 'lucide-react';
@@ -22,6 +23,7 @@ import { useApp } from '../state/AppContext';
 const links: { to: string; label: TranslationKey; icon: typeof LayoutDashboard }[] = [
   { to: '/admin', label: 'nav.dashboard', icon: LayoutDashboard },
   { to: '/admin/products', label: 'nav.products', icon: Package },
+  { to: '/admin/categories', label: 'nav.categories', icon: Tags },
   { to: '/admin/stock', label: 'nav.stock', icon: Boxes },
   { to: '/admin/sales', label: 'nav.sales', icon: ShoppingBag },
   { to: '/admin/returns', label: 'nav.returns', icon: RotateCcw },
